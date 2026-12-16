@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>
+    Homework 8 - AJAX Application
+  </title>
+  <style>
+    body {
+      background-color: #ede8d0;
+    }
+
+    table,
+    th,
+    td {
+      border: 1px solid black;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Homework 8 - AJAX Application</h1>
+  <p><a href="index.html">Back</a></p>
+  <button type="button" onclick="loadDoc()">Get CD collection</button>
+  <br><br>
+  <table id="demo"></table>
+
+  <script>
+    function loadDoc() {
+      const xhttp = new XMLHttpRequest();
+      xhttp.onload = function () {
+        myFunction(this);
+      }
+      xhttp.open("GET", "cd_catalog.xml");
+      xhttp.send();
+    }
+    function myFunction(xml) {
+      const xmlDoc = xml.responseXML;
+      const x = xmlDoc.getElementsByTagName("CD");
+      let table = "<tr><th>Artist</th><th>Title</th></tr>";
+      for (let i = 0; i < x.length; i++) {
+        table += "<tr><td>" +
+          x[i].getElementsByTagName("ARTIST")[0].childNodes[0].nodeValue +
+          "</td><td>" +
+          x[i].getElementsByTagName("TITLE")[0].childNodes[0].nodeValue +
+          "</td></tr>";
+      }
+      document.getElementById("demo").innerHTML = table;
+    }
+  </script>
+
+  <h2>Explanation of AJAX</h2>
+  <p>The AJAX request is created with XMLHttpRequest and sent with XMLHttpRequest.send(). The XML file is requested
+    using XMLHttpRequest.open("GET", "cd_catalog.xml"), which speifies the exact XML file. The response from the server
+    is handled by running myFunction() when XMLHttpRequest.onload() is called, which accepts the XML response from the
+    server and updates the HTML. It iterates over
+    the XML response with a for loop to build the table, which it then uses to update the HTML.</p>
+
+  <h2>REST API</h2>
+  <a href="https://pawmultiverse.com/developers">Paw Multiverse API</a>
+  <p>This API reports the dates of pet food recalls. An online storefront can use it to unlist unsafe pet food products.
+    The REST API is composed of 7 main methods. The first method is just for getting the date of the last update for
+    each food register. The others are for getting specific records, food authority changes, country specific recalls,
+    etc. This is useful for international business who need to comply with regional regulations and policies. The
+    response format is JSON. The API does not require authentication to use and is free to use. </p>
+</body>
+
+</html>
